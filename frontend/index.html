@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureMe | AI Goal & Career Mentor</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo">FutureMe</span>
+            <span class="brand-sub">AI Goal & Career Mentor</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Setup Form Card -->
+        <div id="setup-card" class="card">
+            <h1>Plan Your Growth Path</h1>
+            <p class="subtitle">Outline your objectives, identify personal or professional bottlenecks, and generate a tailored growth roadmap from your virtual career mentor.</p>
+            
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="username">Your Name</label>
+                    <input type="text" id="username" placeholder="Alex" autocomplete="off" required>
+                </div>
+                <div class="form-group half">
+                    <label for="userage">Your Age</label>
+                    <input type="number" id="userage" placeholder="23" autocomplete="off" required min="1" max="120">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="usergoal">Dream / Primary Goal</label>
+                <input type="text" id="usergoal" placeholder="e.g., Build a successful software company, write a technical book" required>
+            </div>
+
+            <div class="form-group">
+                <label for="userstruggle">Current Struggle / Friction</label>
+                <input type="text" id="userstruggle" placeholder="e.g., Lack of consistency, time management, distraction" required>
+            </div>
+
+            <div class="form-group">
+                <label for="uservision">One-Year Vision</label>
+                <input type="text" id="uservision" placeholder="e.g., Working as a lead engineer, launching an open-source tool" required>
+            </div>
+
+            <div class="form-group">
+                <label for="usertone">Mentor Persona / Tone</label>
+                <select id="usertone">
+                    <option value="Motivational" selected>Motivational (warm, inspiring, supportive)</option>
+                    <option value="Brutally Honest">Brutally Honest (direct, structured, constructive feedback)</option>
+                    <option value="Calm Mentor">Calm Mentor (peaceful, wise, analytical)</option>
+                    <option value="CEO Mode">CEO Mode (strategic, performance-focused, execution-heavy)</option>
+                </select>
+            </div>
+
+            <button id="start-btn" class="primary-btn">
+                <span>Generate Growth Plan</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- 2. Loading State Card -->
+        <div id="loading-card" class="card hidden">
+            <div class="loading-container">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                <h2 id="loading-text">Analyzing profile variables...</h2>
+                <p class="loading-subtext">Structuring developmental milestones and assessing goal bottlenecks.</p>
+            </div>
+        </div>
+
+        <!-- 3. Dashboard Container (Reflection Profile & Chat) -->
+        <div id="dashboard-container" class="dashboard-layout hidden">
+            <!-- Left Side: FutureMe Profile Card -->
+            <div id="result-card" class="card profile-card">
+                <div class="profile-header">
+                    <div class="profile-meta">
+                        <span class="badge">GROWTH PROFILE</span>
+                        <h2 id="profile-identity-title">Target Mentor Profile</h2>
+                    </div>
+                </div>
+
+                <div class="mantra-section">
+                    <span class="section-label">GUIDING PRINCIPLE</span>
+                    <div id="profile-mantra" class="mantra-text">"Focus on consistent execution."</div>
+                </div>
+
+                <div class="message-section">
+                    <span class="section-label">MENTOR STATEMENT</span>
+                    <p id="profile-message" class="message-text">Generating advice statement...</p>
+                </div>
+
+                <div class="moves-section">
+                    <span class="section-label">STRATEGIC NEXT STEPS</span>
+                    <ol id="profile-moves" class="moves-list">
+                        <li>Action 1</li>
+                        <li>Action 2</li>
+                        <li>Action 3</li>
+                    </ol>
+                </div>
+
+                <div class="grid-section">
+                    <div class="grid-card habit-card">
+                        <span class="section-label">KEY HABIT</span>
+                        <div class="grid-card-content">
+                            <span class="icon">📈</span>
+                            <p id="profile-habit">One small daily habit to start today.</p>
+                        </div>
+                    </div>
+                    <div class="grid-card warning-card">
+                        <span class="section-label">RISK MITIGATION</span>
+                        <div class="grid-card-content">
+                            <span class="icon">🛡️</span>
+                            <p id="profile-warning">One mistake or blocker to proactively avoid.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button id="copy-btn" class="secondary-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span>Copy Roadmap</span>
+                    </button>
+                    <button id="reset-btn" class="secondary-btn danger">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><polyline points="16 3 21 8 16 13"></polyline><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><polyline points="8 21 3 16 8 11"></polyline></svg>
+                        <span>Reset Plan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Interactive Chat Card -->
+            <div id="chat-card" class="card chat-card">
+                <div class="chat-header">
+                    <div class="avatar"></div>
+                    <div class="chat-meta">
+                        <div id="chat-title" class="chat-title">Mentor Profile</div>
+                        <div id="chat-status" class="chat-status">Session Connected</div>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Message bubbles added dynamically -->
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Ask for guidance or advice..." autocomplete="off">
+                    <button id="send-btn" class="send-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Custom Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
